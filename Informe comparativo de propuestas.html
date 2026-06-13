@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Comparativo de Propuestas - Juan Pablo Gómez</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        arch: {
+                            900: '#1e2530', /* Acero oscuro / Estructura metálica */
+                            800: '#2d3543', /* Grafito */
+                            700: '#475161',
+                            600: '#647184',
+                            light: '#faf8f5', /* Arena suave / Revoque texturado */
+                            sand: '#f4f0ea',  /* Cemento/Piedra claro */
+                            wood: '#c27830',  /* Madera varillada de cielorraso */
+                            woodDark: '#9a561c',
+                            woodLight: '#fdf7f2', /* Fondo madera suave */
+                            sky: '#0284c7',    /* Cielo renders */
+                            skyLight: '#f0f9ff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .active-tab {
+            border-bottom-color: #c27830;
+            color: #c27830;
+            font-weight: 600;
+        }
+        /* Ocultar elementos en impresión de manera elegante */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white;
+                color: black;
+            }
+            .print-page-break {
+                page-break-before: always;
+            }
+        }
+        /* Zoom sutil para galería */
+        .gallery-img-container img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-img-container:hover img {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-[#f9f7f4] text-slate-800 font-sans min-h-screen selection:bg-orange-100 selection:text-orange-900">
+
+    <!-- Header / Nav bar -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-50 no-print transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-arch-900 flex items-center justify-center rounded shadow-sm">
+                        <span class="text-white font-bold text-xs">JPG</span>
+                    </div>
+                    <div>
+                        <span class="text-sm font-bold tracking-widest text-arch-900 uppercase">JPG Arquitectura</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#introduccion" class="hover:text-arch-wood transition-colors py-2">Introducción</a>
+                    <a href="#propuestas" class="hover:text-arch-wood transition-colors py-2">Propuestas</a>
+                    <a href="#comparativa" class="hover:text-arch-wood transition-colors py-2">Tabla Comparativa</a>
+                    <a href="#sintesis" class="hover:text-arch-wood transition-colors py-2">Síntesis Visual</a>
+                    <a href="#conclusion" class="hover:text-arch-wood transition-colors py-2">Conclusión</a>
+                </div>
+                <div>
+                    <button onclick="window.print()" class="bg-arch-900 text-white px-4 py-2 rounded-lg text-xs font-semibold hover:bg-arch-wood transition-all flex items-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4 text-arch-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        Imprimir / Guardar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="bg-arch-900 text-white py-20 px-4 relative overflow-hidden">
+        <!-- Abstract architectural background lines -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-white/10 text-orange-200 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
+                INFORME COMPARATIVO DE PROPUESTAS
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+                Remodelación y Refuncionalización de Galería, Parrilla y Sector de Servicios
+            </h1>
+            <p class="text-stone-300 max-w-2xl mx-auto text-sm md:text-lg mb-8 font-light leading-relaxed">
+                Análisis técnico y funcional de las alternativas proyectuales diseñadas para optimizar y jerarquizar los espacios exteriores de la vivienda.
+            </p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto border-t border-white/10 pt-6 text-sm">
+                <div class="flex items-center justify-center space-x-3 bg-white/5 py-2 px-4 rounded-lg">
+                    <span class="text-stone-400">Cliente:</span>
+                    <strong class="text-white">Tere Galvaliz</strong>
+                </div>
+                <div class="flex items-center justify-center space-x-3 bg-white/5 py-2 px-4 rounded-lg">
+                    <span class="text-stone-400">Profesional:</span>
+                    <strong class="text-white">Juan Pablo Gómez</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Introducción -->
+        <section id="introduccion" class="mb-16 scroll-mt-24">
+            <div class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-stone-200/60 relative">
+                <div class="absolute top-0 left-0 w-2 h-full bg-arch-wood rounded-l-2xl"></div>
+                <h2 class="text-xl md:text-2xl font-bold text-arch-900 mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-arch-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Introducción
+                </h2>
+                <div class="prose prose-slate max-w-none text-stone-600 leading-relaxed space-y-4">
+                    <p>
+                        El presente informe tiene como objetivo analizar comparativamente las dos alternativas proyectuales desarrolladas para la remodelación del sector de galería, parrilla y servicios de la vivienda.
+                    </p>
+                    <p>
+                        Ambas propuestas comparten los mismos criterios generales de diseño, manteniendo la nueva cubierta metálica con terminación de cielorraso varillado de madera, iluminación integrada y una estética contemporánea unificada. La principal diferencia entre ambas alternativas radica en la ubicación de la parrilla y la reorganización funcional de los espacios de apoyo.
+                    </p>
+                    <p>
+                        La intención de este análisis es brindar una evaluación objetiva de las ventajas y particularidades de cada opción para facilitar la toma de decisión en función de las prioridades de uso, inversión y proyección a largo plazo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Decision Assistant Widget (Interactive) -->
+        <section id="decision" class="mb-16 bg-gradient-to-br from-arch-900 to-[#272e3a] text-white rounded-2xl p-6 md:p-10 shadow-xl relative overflow-hidden no-print">
+            <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-arch-wood/10 rounded-full blur-3xl"></div>
+            <div class="relative z-10">
+                <span class="text-orange-300 text-xs font-bold uppercase tracking-wider">Asistente de Prioridades</span>
+                <h3 class="text-2xl font-bold mt-1 mb-4">¿Cuál es tu prioridad principal?</h3>
+                <p class="text-stone-400 text-sm max-w-2xl mb-8">
+                    Deslizá el selector interactivo para ajustar tu prioridad de obra. El sistema resaltará dinámicamente cuál de las dos propuestas se adapta mejor a tu perfil de inversión y uso social.
+                </p>
+
+                <!-- Slider Control -->
+                <div class="max-w-xl mx-auto mb-10">
+                    <div class="flex justify-between text-xs font-semibold text-stone-400 mb-2">
+                        <span>OPTIMIZACIÓN ECONÓMICA</span>
+                        <span>APROVECHAMIENTO SOCIAL</span>
+                    </div>
+                    <input type="range" id="prioritySlider" min="0" max="100" value="50" class="w-full h-2 bg-stone-700 rounded-lg appearance-none cursor-pointer accent-arch-wood">
+                    <div class="flex justify-between text-[11px] text-stone-500 mt-1">
+                        <span>Baja inversión / Menor intervención</span>
+                        <span>Máxima integración y encuentro</span>
+                    </div>
+                </div>
+
+                <!-- Match Output -->
+                <div id="matchOutput" class="transition-all duration-300 bg-white/5 border border-white/10 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-full bg-arch-wood/20 flex items-center justify-center text-orange-300 shrink-0 mt-1">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 id="matchTitle" class="text-lg font-bold text-orange-200">Equilibrio Técnico de Propuestas</h4>
+                            <p id="matchText" class="text-stone-300 text-sm mt-1 leading-relaxed">
+                                Explorá ambas propuestas a continuación. La Propuesta 1 conserva amoblamientos reduciendo demoliciones, mientras que la Propuesta 2 rediseña el espacio integrándolo por completo a la vida social de la piscina.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        <a id="matchBtn" href="#propuestas" class="bg-arch-wood hover:bg-arch-woodDark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all inline-block text-center shadow-md">
+                            Ver Propuesta Sugerida
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Propuestas Alternativas -->
+        <section id="propuestas" class="mb-16 scroll-mt-24">
+            <h2 class="text-2xl md:text-3xl font-bold text-arch-900 mb-8 flex items-center gap-2">
+                <svg class="w-7 h-7 text-arch-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                Alternativas Proyectuales
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- PROPUESTA 1 CARD -->
+                <div id="cardP1" class="bg-white rounded-2xl border-t-8 border-stone-400 shadow-sm hover:shadow-md transition-all duration-300 p-6 md:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-stone-500 tracking-wider uppercase">Intervención Controlada</span>
+                            <span class="bg-stone-100 text-stone-700 px-3 py-1 rounded-full text-xs font-semibold">Propuesta 1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-arch-900 mb-2">Conservación de la ubicación actual de la parrilla</h3>
+                        <p class="text-stone-500 text-xs italic mb-6">Optimización y modernización espacial sin modificar los núcleos de servicio tradicionales.</p>
+
+                        <div class="space-y-4 text-stone-600 text-sm mb-6 leading-relaxed">
+                            <p>
+                                Esta alternativa mantiene la ubicación actual de la parrilla, interviniendo principalmente mediante la incorporación de la nueva cubierta y el diseño de mobiliario fijo para mejorar la funcionalidad y la imagen general del sector.
+                            </p>
+                            <p>
+                                Asimismo, se propone la reorganización del área de lavadero y guardado, conservando gran parte de la infraestructura existente y minimizando las modificaciones constructivas.
+                            </p>
+                        </div>
+
+                        <!-- Ventajas Propuesta 1 -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-stone-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-stone-500"></span>
+                                Ventajas
+                            </h4>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-600">
+                                <li class="flex items-start gap-2 bg-stone-50 p-2 rounded-lg border border-stone-200/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Menor inversión inicial.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-stone-50 p-2 rounded-lg border border-stone-200/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Menor complejidad de obra.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-stone-50 p-2 rounded-lg border border-stone-200/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Aprovechamiento de instalaciones existentes.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-stone-50 p-2 rounded-lg border border-stone-200/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Menor tiempo de ejecución.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-stone-50 p-2 rounded-lg border border-stone-200/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Reducción de demoliciones.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-stone-50 p-2 rounded-lg border border-stone-200/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Menor intervención sanitaria.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Consideraciones Propuesta 1 -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-orange-800 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                Consideraciones funcionales
+                            </h4>
+                            <div class="text-xs text-stone-600 space-y-2 bg-orange-50/25 p-3 rounded-xl border border-orange-100">
+                                <p>
+                                    Si bien la propuesta mejora significativamente la calidad espacial del sector mediante la incorporación de la cubierta y nuevo equipamiento, la parrilla continúa ubicada en una posición lateral y relativamente aislada respecto de los principales espacios de encuentro.
+                                </p>
+                                <p>
+                                    Durante reuniones o actividades sociales, quien utiliza la parrilla permanece separado de las áreas de permanencia vinculadas a la piscina, comedor y estar exterior.
+                                </p>
+                                <p>
+                                    Asimismo, el sector de mayor protagonismo visual frente a la galería queda destinado principalmente a funciones de servicio.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evaluación Propuesta 1 -->
+                    <div class="border-t border-stone-100 pt-5 mt-4">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-1">Evaluación General</span>
+                        <p class="text-stone-600 text-xs italic leading-relaxed border-l-2 border-stone-300 pl-3">
+                            La Propuesta 1 representa una solución eficiente y equilibrada para quienes buscan optimizar el espacio existente mediante una inversión controlada, mejorando notablemente la imagen y el confort general sin modificar sustancialmente la dinámica actual de uso.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PROPUESTA 2 CARD -->
+                <div id="cardP2" class="bg-white rounded-2xl border-t-8 border-arch-wood shadow-sm hover:shadow-md transition-all duration-300 p-6 md:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-arch-wood tracking-wider uppercase">Reestructuración Integral</span>
+                            <span class="bg-orange-50 text-arch-wood px-3 py-1 rounded-full text-xs font-semibold">Propuesta 2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-arch-900 mb-2">Reubicación de parrilla y reorganización funcional integral</h3>
+                        <p class="text-stone-500 text-xs italic mb-6">Transformación funcional que reubica las áreas sociales en los espacios con mayor jerarquía.</p>
+
+                        <div class="space-y-4 text-stone-600 text-sm mb-6 leading-relaxed">
+                            <p>
+                                Esta alternativa propone una reestructuración más profunda del funcionamiento del espacio exterior.
+                            </p>
+                            <p>
+                                La parrilla se traslada al sector actualmente ocupado por el lavadero, generando una relación directa con la piscina, la galería y la cocina interior. A su vez, el lavadero se relocaliza en el lateral, donde puede cumplir adecuadamente su función sin ocupar una posición protagonista dentro del conjunto.
+                            </p>
+                            <p>
+                                Se incorpora además una barra de apoyo que amplía las posibilidades de uso cotidiano y social del espacio.
+                            </p>
+                        </div>
+
+                        <!-- Ventajas Propuesta 2 -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-orange-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-arch-wood"></span>
+                                Ventajas
+                            </h4>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-600">
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Mayor integración de la parrilla y piscina.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Mejor funcionamiento social en reuniones.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Incorporación de barra desayunadora/encuentro.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Optimización de circulaciones de apoyo.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Mayor interacción entre cocinero y visitas.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Aprovechamiento visual del jardín.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Incremento del valor comercial de la vivienda.</span>
+                                </li>
+                                <li class="flex items-start gap-2 bg-orange-50/30 p-2 rounded-lg border border-orange-100/50">
+                                    <span class="text-arch-wood font-bold">•</span>
+                                    <span>Flexibilidad de ampliaciones futuras.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Consideraciones Propuesta 2 -->
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-orange-800 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                Consideraciones funcionales
+                            </h4>
+                            <div class="text-xs text-stone-600 space-y-2 bg-orange-50/25 p-3 rounded-xl border border-orange-100">
+                                <p>
+                                    La nueva ubicación de la parrilla transforma este sector en el verdadero núcleo social del proyecto.
+                                </p>
+                                <p>
+                                    La barra funciona como elemento articulador entre el área de piscina, el comedor exterior y la zona de cocción, favoreciendo la permanencia, el encuentro y la interacción entre los usuarios.
+                                </p>
+                                <p>
+                                    Desde el punto de vista arquitectónico, la propuesta establece una jerarquización más clara de los usos, ubicando las funciones sociales en las áreas de mayor protagonismo y desplazando las funciones de servicio hacia posiciones secundarias.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evaluación Propuesta 2 -->
+                    <div class="border-t border-stone-100 pt-5 mt-4">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-wider block mb-1">Evaluación General</span>
+                        <p class="text-stone-600 text-xs italic leading-relaxed border-l-2 border-arch-wood pl-3">
+                            La Propuesta 2 no sólo mejora el aspecto físico del sector sino también la forma en que se utiliza cotidianamente. La inversión adicional requerida se traduce en una mejora funcional permanente y en una experiencia de uso más integrada y confortable.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Comparativa General -->
+        <section id="comparativa" class="mb-16 scroll-mt-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200/60 overflow-hidden">
+                <div class="p-6 md:p-8 bg-arch-900 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-bold">Matriz de Comparación Directa</h2>
+                        <p class="text-stone-400 text-xs md:text-sm mt-1">Estructura sintética de criterios de evaluación de cada alternativa.</p>
+                    </div>
+                    <span class="bg-arch-wood/10 text-orange-200 border border-arch-wood/20 px-3 py-1 rounded-full text-xs font-semibold">Criterios de Diseño</span>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-100">
+                                <th class="p-4 pl-6 text-xs font-bold text-stone-500 uppercase tracking-wider">Criterio de Evaluación</th>
+                                <th class="p-4 text-xs font-bold text-stone-500 uppercase tracking-wider">Propuesta 1</th>
+                                <th class="p-4 text-xs font-bold text-stone-500 uppercase tracking-wider">Propuesta 2</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100 text-sm">
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Inversión inicial</td>
+                                <td class="p-4 text-emerald-700 font-semibold bg-emerald-50/30">Muy favorable</td>
+                                <td class="p-4 text-stone-600">Media</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Complejidad de obra</td>
+                                <td class="p-4 text-stone-600">Baja</td>
+                                <td class="p-4 text-stone-600">Media</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Tiempo de ejecución</td>
+                                <td class="p-4 text-stone-600">Menor</td>
+                                <td class="p-4 text-stone-600">Mayor</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Funcionalidad general</td>
+                                <td class="p-4 text-stone-600">Buena</td>
+                                <td class="p-4 text-arch-wood font-semibold bg-orange-50/30">Muy buena</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Relación cocina-parrilla</td>
+                                <td class="p-4 text-stone-600">Correcta</td>
+                                <td class="p-4 text-arch-wood font-semibold bg-orange-50/30">Excelente</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Relación con piscina</td>
+                                <td class="p-4 text-stone-600">Limitada</td>
+                                <td class="p-4 text-arch-wood font-semibold bg-orange-50/30">Excelente</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Integración social</td>
+                                <td class="p-4 text-stone-600">Buena</td>
+                                <td class="p-4 text-arch-wood font-semibold bg-orange-50/30">Muy buena</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Valor agregado al inmueble</td>
+                                <td class="p-4 text-stone-600">Bueno</td>
+                                <td class="p-4 text-arch-wood font-semibold bg-orange-50/30">Muy bueno</td>
+                            </tr>
+                            <tr class="hover:bg-orange-50/10 transition-colors">
+                                <td class="p-4 pl-6 font-semibold text-stone-800">Flexibilidad futura</td>
+                                <td class="p-4 text-stone-600">Buena</td>
+                                <td class="p-4 text-arch-wood font-semibold bg-orange-50/30">Muy buena</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SÍNTESIS VISUAL DE DECISIÓN -->
+        <section id="sintesis" class="mb-16 scroll-mt-24 print-page-break">
+            <h2 class="text-2xl md:text-3xl font-bold text-arch-900 mb-2 flex items-center gap-2">
+                <svg class="w-7 h-7 text-arch-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Síntesis Visual de Decisión
+            </h2>
+            <p class="text-stone-500 text-sm mb-8">Navegá a través de los renders técnicos de cada propuesta para comparar de manera rápida y directa la espacialidad final.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Galería Propuesta 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 border-b border-stone-100 pb-3">
+                            <span class="text-lg font-bold text-stone-700">Propuesta 1</span>
+                            <span class="text-xs bg-stone-100 text-stone-600 py-1 px-2.5 rounded font-medium">Ubicación tradicional</span>
+                        </div>
+                        
+                        <!-- Visor de imagen principal -->
+                        <div class="gallery-img-container relative aspect-[2/1] rounded-xl overflow-hidden bg-stone-100 cursor-zoom-in mb-4 group shadow-sm flex items-center justify-center">
+                            <!-- Fallback visual si el render no carga localmente -->
+                            <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center p-4 text-center select-none text-stone-400">
+                                <svg class="w-10 h-10 text-stone-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                                <span class="text-xs font-bold text-stone-300 uppercase tracking-wider">RENDER PROPUESTA 1</span>
+                                <span class="text-[10px] text-stone-500 mt-1">Archivo: <span class="filename-placeholder font-mono text-orange-400">image_b354e5.jpg</span></span>
+                                <span class="text-[9px] text-stone-600 mt-2 max-w-[250px] leading-snug">Se cargará automáticamente cuando abras el archivo local junto con tus imágenes JPG.</span>
+                            </div>
+                            <img id="mainP1" src="image_b354e5.jpg" onerror="handleImageError(this)" alt="Propuesta 1 - Vista general" class="w-full h-full object-cover relative z-10">
+                            <div id="zoomTextP1" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1 z-20">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                                Clic para ampliar
+                            </div>
+                        </div>
+
+                        <!-- Miniaturas de Propuesta 1 (Primeras 4 imágenes) -->
+                        <div class="grid grid-cols-4 gap-2 mb-6">
+                            <button onclick="changeImage('P1', 'image_b354e5.jpg', this)" class="aspect-video rounded border-2 border-slate-400 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R1</div>
+                                <img src="image_b354e5.jpg" onerror="handleThumbError(this, 'R1')" alt="Vista General" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                            <button onclick="changeImage('P1', 'image_b35487.jpg', this)" class="aspect-video rounded border-2 border-transparent hover:border-stone-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R2</div>
+                                <img src="image_b35487.jpg" onerror="handleThumbError(this, 'R2')" alt="Sector Apoyo" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                            <button onclick="changeImage('P1', 'image_b351db.jpg', this)" class="aspect-video rounded border-2 border-transparent hover:border-stone-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R3</div>
+                                <img src="image_b351db.jpg" onerror="handleThumbError(this, 'R3')" alt="Sector Parrilla" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                            <button onclick="changeImage('P1', 'image_b3519c.jpg', this)" class="aspect-video rounded border-2 border-transparent hover:border-stone-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R4</div>
+                                <img src="image_b3519c.jpg" onerror="handleThumbError(this, 'R4')" alt="Perspectiva Central" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 border border-stone-200/60 p-4 rounded-xl text-center">
+                        <p class="text-stone-700 text-sm md:text-base font-semibold italic">
+                            "Optimización del espacio existente con menor inversión."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Galería Propuesta 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/60 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4 border-b border-stone-100 pb-3">
+                            <span class="text-lg font-bold text-arch-wood">Propuesta 2</span>
+                            <span class="text-xs bg-orange-50 text-arch-wood py-1 px-2.5 rounded font-medium">Reorganización integral</span>
+                        </div>
+                        
+                        <!-- Visor de imagen principal -->
+                        <div class="gallery-img-container relative aspect-[2/1] rounded-xl overflow-hidden bg-stone-100 cursor-zoom-in mb-4 group shadow-sm flex items-center justify-center">
+                            <!-- Fallback visual si el render no carga localmente -->
+                            <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center p-4 text-center select-none text-stone-400">
+                                <svg class="w-10 h-10 text-stone-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                                <span class="text-xs font-bold text-orange-400 uppercase tracking-wider">RENDER PROPUESTA 2</span>
+                                <span class="text-[10px] text-stone-500 mt-1">Archivo: <span class="filename-placeholder font-mono text-orange-400">image_b3513f.jpg</span></span>
+                                <span class="text-[9px] text-stone-600 mt-2 max-w-[250px] leading-snug">Se cargará automáticamente cuando abras el archivo local junto con tus imágenes JPG.</span>
+                            </div>
+                            <img id="mainP2" src="image_b3513f.jpg" onerror="handleImageError(this)" alt="Propuesta 2 - Vista general" class="w-full h-full object-cover relative z-10">
+                            <div id="zoomTextP2" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-semibold gap-1 z-20">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                                Clic para ampliar
+                            </div>
+                        </div>
+
+                        <!-- Miniaturas de Propuesta 2 (De la 5 en adelante) -->
+                        <div class="grid grid-cols-4 gap-2 mb-6">
+                            <button onclick="changeImage('P2', 'image_b3513f.jpg', this)" class="aspect-video rounded border-2 border-arch-wood overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R5</div>
+                                <img src="image_b3513f.jpg" onerror="handleThumbError(this, 'R5')" alt="Vista General Barra" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                            <button onclick="changeImage('P2', 'image_b3511e.jpg', this)" class="aspect-video rounded border-2 border-transparent hover:border-slate-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R6</div>
+                                <img src="image_b3511e.jpg" onerror="handleThumbError(this, 'R6')" alt="Sector Isla" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                            <button onclick="changeImage('P2', 'image_b350fd.jpg', this)" class="aspect-video rounded border-2 border-transparent hover:border-slate-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R7</div>
+                                <img src="image_b350fd.jpg" onerror="handleThumbError(this, 'R7')" alt="Perspectiva Piscina" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                            <button onclick="changeImage('P2', 'image_b350c6.jpg', this)" class="aspect-video rounded border-2 border-transparent hover:border-slate-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center">
+                                <div class="absolute inset-0 bg-[#2d3238] hidden flex-col items-center justify-center text-[10px] font-bold text-stone-400">R8</div>
+                                <img src="image_b350c6.jpg" onerror="handleThumbError(this, 'R8')" alt="Lavadero Lateral" class="w-full h-full object-cover rounded-[2px] relative z-10">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-orange-50/40 border border-orange-100/50 p-4 rounded-xl text-center">
+                        <p class="text-arch-wood-700 text-sm md:text-base font-semibold italic">
+                            "Reorganización integral para maximizar la experiencia de uso y encuentro."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Conclusión -->
+        <section id="conclusion" class="mb-16 scroll-mt-24 print-page-break">
+            <div class="bg-gradient-to-br from-[#fcfbf9] to-[#f4f1eb] rounded-2xl p-6 md:p-10 shadow-sm border border-stone-200/80 relative">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-arch-wood/5 rounded-full -mr-10 -mt-10 blur-2xl"></div>
+                
+                <h2 class="text-xl md:text-2xl font-bold text-arch-900 mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-arch-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    Conclusión del Análisis
+                </h2>
+                
+                <div class="space-y-4 text-stone-700 text-sm md:text-base leading-relaxed">
+                    <p>
+                        Ambas propuestas constituyen soluciones válidas y responden correctamente a los objetivos planteados.
+                    </p>
+                    <p>
+                        La Propuesta 1 prioriza la optimización económica y la mínima intervención constructiva, mejorando significativamente la calidad espacial del sector mediante la nueva cubierta y el equipamiento propuesto.
+                    </p>
+                    <p>
+                        La Propuesta 2 requiere una inversión mayor, pero permite reorganizar integralmente el funcionamiento del espacio exterior, fortaleciendo la relación entre cocina, parrilla, galería y piscina, y generando un ámbito social más integrado y versátil.
+                    </p>
+                    <p>
+                        La elección final dependerá principalmente de cuál sea la prioridad del proyecto: minimizar la inversión manteniendo la organización actual, o aprovechar la intervención para optimizar el funcionamiento general del espacio a largo plazo.
+                    </p>
+                    
+                    <div class="mt-8 p-5 bg-white rounded-xl border border-stone-200 shadow-sm">
+                        <p class="font-bold text-arch-wood text-base flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-arch-wood rounded-full inline-block animate-ping"></span>
+                            Recomendación del Profesional:
+                        </p>
+                        <p class="text-slate-800 text-sm mt-2 italic">
+                            Desde el punto de vista funcional y de aprovechamiento integral del conjunto, la Propuesta 2 presenta una mayor capacidad para potenciar el uso cotidiano y social de la vivienda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Visor de pantalla completa (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 hidden no-print" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white hover:text-slate-300 p-2 text-2xl focus:outline-none">
+            ✕
+        </button>
+        <img id="lightboxImg" src="" alt="Ampliación del Render" class="max-w-full max-h-[90vh] object-contain rounded shadow-2xl">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-arch-900 text-white border-t border-slate-850 py-12 px-4 text-center mt-20">
+        <div class="max-w-4xl mx-auto space-y-2">
+            <div class="text-xs tracking-widest text-stone-400 uppercase">JPG Arquitectura</div>
+            <p class="text-sm text-stone-300 font-medium">Juan Pablo Gómez</p>
+        </div>
+    </footer>
+
+    <!-- Interactive script logic -->
+    <script>
+        // Manejadores de errores de imagen
+        function handleImageError(img) {
+            img.style.display = 'none';
+            const fallback = img.previousElementSibling;
+            if (fallback) {
+                fallback.classList.remove('hidden');
+                fallback.classList.add('flex');
+            }
+            // Ocultar el texto de zoom si falla la imagen
+            const zoomText = img.nextElementSibling;
+            if (zoomText) {
+                zoomText.classList.add('hidden');
+            }
+        }
+
+        function handleThumbError(img, label) {
+            img.style.display = 'none';
+            const fallback = img.previousElementSibling;
+            if (fallback) {
+                fallback.classList.remove('hidden');
+                fallback.classList.add('flex');
+                fallback.innerText = label;
+            }
+        }
+
+        // Función para cambiar de render mediante miniaturas
+        function changeImage(proposal, src, button) {
+            // Actualizar la imagen principal del visor
+            const mainImg = document.getElementById('main' + proposal);
+            mainImg.src = src;
+            mainImg.style.display = 'block';
+
+            // Ocultar el fallback anterior para que intente cargar la nueva imagen
+            const fallback = mainImg.previousElementSibling;
+            if (fallback) {
+                fallback.classList.add('hidden');
+                fallback.classList.remove('flex');
+                
+                // Actualizar el nombre de archivo en el texto de fallback por si vuelve a fallar
+                const filenameSpan = fallback.querySelector('.filename-placeholder');
+                if (filenameSpan) {
+                    filenameSpan.innerText = src;
+                }
+            }
+
+            // Mostrar el texto de hover zoom
+            const zoomText = mainImg.nextElementSibling;
+            if (zoomText) {
+                zoomText.classList.remove('hidden');
+            }
+
+            // Restablecer estilos de todas las miniaturas de ese contenedor
+            const parent = button.parentElement;
+            const buttons = parent.getElementsByTagName('button');
+            for (let btn of buttons) {
+                btn.className = "aspect-video rounded border-2 border-transparent hover:border-stone-300 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center";
+            }
+
+            // Destacar la miniatura seleccionada
+            if (proposal === 'P1') {
+                button.className = "aspect-video rounded border-2 border-slate-400 overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center";
+            } else {
+                button.className = "aspect-video rounded border-2 border-arch-wood overflow-hidden bg-stone-100 p-0.5 focus:outline-none transition-all relative flex items-center justify-center";
+            }
+        }
+
+        // Abrir visor de pantalla completa
+        const mainP1 = document.getElementById('mainP1');
+        const mainP2 = document.getElementById('mainP2');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src, isVisible) {
+            if (isVisible) {
+                lightboxImg.src = src;
+                lightbox.classList.remove('hidden');
+            }
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+        }
+
+        mainP1.addEventListener('click', () => {
+            const isVisible = window.getComputedStyle(mainP1).display !== 'none';
+            openLightbox(mainP1.src, isVisible);
+        });
+        
+        mainP2.addEventListener('click', () => {
+            const isVisible = window.getComputedStyle(mainP2).display !== 'none';
+            openLightbox(mainP2.src, isVisible);
+        });
+
+        // Cerrar visor al presionar Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Lógica del Asistente Interactivo de Prioridades
+        document.addEventListener('DOMContentLoaded', () => {
+            const slider = document.getElementById('prioritySlider');
+            const matchTitle = document.getElementById('matchTitle');
+            const matchText = document.getElementById('matchText');
+            const matchBtn = document.getElementById('matchBtn');
+            const cardP1 = document.getElementById('cardP1');
+            const cardP2 = document.getElementById('cardP2');
+
+            slider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value);
+
+                // Limpiar destaques anteriores
+                cardP1.classList.remove('ring-4', 'ring-stone-300', 'shadow-lg');
+                cardP2.classList.remove('ring-4', 'ring-arch-wood/50', 'shadow-lg');
+
+                if (val < 40) {
+                    // Sugerir Propuesta 1
+                    matchTitle.innerText = "Recomendada: Propuesta 1 (Eficiencia & Conservación)";
+                    matchTitle.className = "text-lg font-bold text-stone-400";
+                    matchText.innerText = "La Propuesta 1 prioriza la optimización económica y la mínima intervención constructiva, mejorando notablemente el espacio exterior manteniendo la estructura de servicios actual.";
+                    matchBtn.href = "#cardP1";
+                    matchBtn.innerText = "Ver Propuesta 1";
+                    matchBtn.className = "bg-stone-700 hover:bg-stone-650 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all inline-block text-center shadow-md";
+                    cardP1.classList.add('ring-4', 'ring-stone-300', 'shadow-lg');
+                } else if (val > 60) {
+                    // Sugerir Propuesta 2
+                    matchTitle.innerText = "Recomendada: Propuesta 2 (Integración Integral)";
+                    matchTitle.className = "text-lg font-bold text-orange-300";
+                    matchText.innerText = "La Propuesta 2 reestructura integralmente el funcionamiento, mejorando la relación entre la cocina, la parrilla, la piscina y la galería, convirtiéndose en el núcleo de la casa.";
+                    matchBtn.href = "#cardP2";
+                    matchBtn.innerText = "Ver Propuesta 2";
+                    matchBtn.className = "bg-arch-wood hover:bg-arch-woodDark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all inline-block text-center shadow-md";
+                    cardP2.classList.add('ring-4', 'ring-arch-wood/50', 'shadow-lg');
+                } else {
+                    // Punto de equilibrio
+                    matchTitle.innerText = "Equilibrio Técnico de Criterios";
+                    matchTitle.className = "text-lg font-bold text-amber-300";
+                    matchText.innerText = "Ambas propuestas solucionan y responden correctamente. Ajustá el control para ver la sugerencia hacia la optimización económica o hacia el máximo aprovechamiento funcional.";
+                    matchBtn.href = "#propuestas";
+                    matchBtn.innerText = "Explorar Propuestas";
+                    matchBtn.className = "bg-arch-wood hover:bg-arch-woodDark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all inline-block text-center shadow-md";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
